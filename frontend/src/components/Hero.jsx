@@ -1,75 +1,34 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import Typewriter from 'typewriter-effect';
-import { FiGithub, FiLinkedin, FiPlay } from 'react-icons/fi';
-import profileImg from '../assets/Profile.jpg'
-import { EditorSection, Code, L, K, S, F, P, N, C } from './syntax';
-import { FileIcon } from './Shell';
+import NamePoster from './NamePoster';
+import SocialLinks from './SocialLinks';
 
-const Hero = () => {
-  return (
-    <EditorSection id="home" file="home.jsx" icon={<FileIcon name="home.jsx" />}>
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 items-center min-h-[calc(100dvh-160px)]">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <Code>
-            <L><C>// hello world, i'm</C></L>
-            <L className="!min-h-0 py-2">
-              <h1 className="font-sans font-extrabold tracking-tight leading-[1.05] text-white m-0 text-[2.4rem] sm:text-6xl xl:text-7xl">
-                Marcellinus Renditta Mardyanto<span className="text-accent">.</span>
-              </h1>
-            </L>
-            <L />
-            <L><K>const</K> <N>developer</N> = {'{'}</L>
-            <L indent={1}>
-              <P>role</P>: <span className="text-syn-str inline-flex">"<Typewriter
-                options={{
-                  strings: ['Full-Stack Developer', 'Web Developer', 'Mobile Developer'],
-                  autoStart: true,
-                  loop: true,
-                  deleteSpeed: 40,
-                  delay: 70,
-                }}
-              />"</span>,
-            </L>
-            <L indent={1}><P>stack</P>: [<S>React.js</S>, <S>Laravel</S>, <S>.NET</S>, <S>Flutter</S>],</L>
-            <L indent={1}><P>currently</P>: <S>IT Staff @ RSUD Bagas Waras</S>,</L>
-            <L indent={1}><P>education</P>: <S>Informatics, Atma Jaya Yogyakarta University</S>,</L>
-            <L indent={1}><P>location</P>: <S>Yogyakarta, Indonesia</S>,</L>
-            <L indent={1}><P>openToWork</P>: <K>true</K>,</L>
-            <L>{'};'}</L>
-            <L />
-            <L><C>// run it ↓</C></L>
-            <L className="!min-h-0 py-2">
-              <div className="flex flex-wrap gap-3">
-                <a href="#contact" className="btn btn-primary">
-                  <FiPlay /> developer.<F>contact</F>()
-                </a>
-                <a href="https://github.com/Marcell-Git" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  <FiGithub /> GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/marcellinus-renditta/" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  <FiLinkedin /> LinkedIn
-                </a>
-              </div>
-            </L>
-          </Code>
-        </motion.div>
+const ROLES = ['Software engineer', 'Backend engineer', 'Frontend engineer', 'Full-stack developer'];
 
-        {/* Image preview tab */}
-        <motion.div
-          className="hidden lg:block rounded-md border border-line bg-surface overflow-hidden"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <div className="h-8 flex items-center px-3 border-b border-line font-mono text-xs text-muted">
-            Profile.jpeg <span className="ml-auto">preview</span>
-          </div>
-          <img src={profileImg} alt="Marcellinus Renditta Mardyanto" className="w-full aspect-[4/5] object-cover" />
-        </motion.div>
-      </div>
-    </EditorSection>
-  );
-};
+const Hero = () => (
+  <section id="top" className="-mt-px overflow-hidden bg-brick pt-4 pb-8 md:pt-0">
+    <div className="wrap">
+      <h1 className="text-navy">
+        <span className="sr-only">Marcellinus Renditta Mardyanto</span>
+        <NamePoster className="hidden md:block" width={1600} height={192} thickness={46} gap={18} />
+        <NamePoster className="md:hidden" width={800} height={270} thickness={27} gap={13} />
+      </h1>
+    </div>
+
+    {/* The first copy is the real list; the rest only keep the loop seamless */}
+    <div className="ticker mt-6 text-3xl font-semibold text-navy sm:text-4xl">
+      {[0, 1, 2, 3].map((copy) => (
+        <ul key={copy} aria-hidden={copy > 0} className="flex shrink-0 gap-x-14 pr-14 sm:gap-x-20 sm:pr-20">
+          {ROLES.map((role) => (
+            <li key={role} className="whitespace-nowrap">{role}</li>
+          ))}
+        </ul>
+      ))}
+    </div>
+
+    <div className="wrap mt-4 text-navy">
+      <SocialLinks />
+    </div>
+  </section>
+);
 
 export default Hero;

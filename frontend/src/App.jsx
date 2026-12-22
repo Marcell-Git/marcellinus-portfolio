@@ -1,21 +1,28 @@
 import React from 'react';
-import Shell from './components/Shell';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
+import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration } from 'react-router-dom';
+import Header from './components/Header';
+import Home from './pages/Home';
+import ProjectPage from './pages/ProjectPage';
 
-function App() {
-  return (
-    <Shell>
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-    </Shell>
-  );
-}
+const Layout = () => (
+  <>
+    <Header />
+    <Outlet />
+    <ScrollRestoration />
+  </>
+);
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/projects/:slug', element: <ProjectPage /> },
+      { path: '*', element: <ProjectPage /> },
+    ],
+  },
+]);
+
+const App = () => <RouterProvider router={router} />;
 
 export default App;
