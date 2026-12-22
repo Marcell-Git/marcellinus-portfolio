@@ -1,4 +1,5 @@
 import React from 'react';
+import Reveal from './Reveal';
 
 // In the order it happened. Add `period: '2022 to 2026'` to a stop to show its dates.
 const stops = [
@@ -35,7 +36,7 @@ const stops = [
 const Stop = ({ index, circle, line, title, aside, children }) => {
   const right = index % 2 === 1;
   return (
-    <li className={`relative flex gap-5 sm:gap-10 ${line ? 'pb-14 sm:pb-20' : ''}`}>
+    <Reveal as="li" className={`relative flex gap-5 sm:gap-10 ${line ? 'pb-14 sm:pb-20' : ''}`}>
       <div aria-hidden="true" className="w-11 shrink-0 sm:w-28">
         {line && (
           <div className="absolute left-3 top-3.5 h-full w-5 text-brick sm:w-[88px]">
@@ -61,13 +62,13 @@ const Stop = ({ index, circle, line, title, aside, children }) => {
         </div>
         <div className="max-w-[34rem]">{children}</div>
       </div>
-    </li>
+    </Reveal>
   );
 };
 
 const Journey = () => (
   <div>
-    <h3 className="mb-10 text-3xl tracking-tight sm:mb-14 sm:text-4xl">How I got here</h3>
+    <Reveal as="h3" className="mb-10 text-3xl tracking-tight sm:mb-14 sm:text-4xl">How I got here</Reveal>
     <ol>
       {stops.map((stop, i) => (
         <Stop

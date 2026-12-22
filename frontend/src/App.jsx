@@ -1,15 +1,18 @@
 import React from 'react';
+import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion';
 import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration } from 'react-router-dom';
 import Header from './components/Header';
 import Home from './pages/Home';
 import ProjectPage from './pages/ProjectPage';
 
 const Layout = () => (
-  <>
-    <Header />
-    <Outlet />
-    <ScrollRestoration />
-  </>
+  <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user">
+      <Header />
+      <Outlet />
+      <ScrollRestoration />
+    </MotionConfig>
+  </LazyMotion>
 );
 
 const router = createBrowserRouter([

@@ -1,4 +1,5 @@
 import React from 'react';
+import Reveal from './Reveal';
 import balconyImg from '../assets/About.jpg';
 import Journey from './Journey';
 
@@ -14,16 +15,17 @@ const skills = [
 const About = () => (
   <section id="about" className="wrap py-16 md:py-28">
     <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
-      <div className="drift aspect-[4/5] rounded-lg">
+      <Reveal className="drift aspect-[4/5] rounded-lg">
         <img
           src={balconyImg}
+          decoding="async"
           alt="Marcellinus leaning on a balcony railing, holding a graduation cap"
           width="1000"
           height="1500"
           className="h-full w-full object-cover object-[50%_65%]"
         />
-      </div>
-      <div className="max-w-[34rem]">
+      </Reveal>
+      <Reveal className="max-w-[34rem]">
         <h2 className="text-4xl tracking-tight sm:text-5xl">About me</h2>
         <p className="mt-6 text-2xl leading-snug">
           I'm based in Yogyakarta and build websites and mobile apps, mostly with Laravel, React and
@@ -37,7 +39,7 @@ const About = () => (
           Before that I interned at Dinas Komunikasi dan Informatika Klaten, where I built a
           government website with sign-in and role-based access.
         </p>
-      </div>
+      </Reveal>
     </div>
 
     <div className="mt-20 md:mt-32">
@@ -45,13 +47,13 @@ const About = () => (
     </div>
 
     <div className="mt-20 md:mt-32">
-      <h3 className="text-3xl tracking-tight sm:text-4xl">Skills</h3>
+      <Reveal as="h3" className="text-3xl tracking-tight sm:text-4xl">Skills</Reveal>
       <dl className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((s) => (
-          <div key={s.group}>
+          <Reveal key={s.group}>
             <dt className="font-semibold">{s.group}</dt>
             <dd className="text-soft">{s.items}</dd>
-          </div>
+          </Reveal>
         ))}
       </dl>
     </div>

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import Reveal from '../components/Reveal';
 import Contact from '../components/Contact';
 import ProjectLinks from '../components/ProjectLinks';
 import Thumbnail from '../components/Thumbnail';
@@ -34,7 +35,7 @@ const ProjectPage = () => {
   ];
 
   return (
-    <main>
+    <main key={slug}>
       <article>
         {/* The colour stops halfway down the first screen */}
         <header
@@ -73,7 +74,8 @@ const ProjectPage = () => {
           </div>
 
           {rest.map((s, i) => (
-            <section
+            <Reveal
+              as="section"
               key={s.name}
               className={`mt-14 grid items-center gap-5 md:mt-24 md:gap-12 ${
                 i % 2 === 0 ? 'md:grid-cols-[2fr_1fr]' : 'md:grid-cols-[1fr_2fr]'
@@ -82,18 +84,19 @@ const ProjectPage = () => {
               <img
                 src={s.image}
                 alt={`${project.title}: ${s.name}`}
-                loading="lazy"
+                loading="lazy" decoding="async"
                 className={`w-full rounded-xl border border-line ${i % 2 === 1 ? 'md:order-last' : ''}`}
               />
               <div>
                 <h2 className="text-2xl">{s.name}</h2>
                 <p className="mt-1">{s.text}</p>
               </div>
-            </section>
+            </Reveal>
           ))}
 
           {project.phone && (
-            <section
+            <Reveal
+              as="section"
               className={`mt-14 grid items-center gap-8 overflow-hidden rounded-2xl px-6 pt-10 sm:px-12 md:mt-24 md:grid-cols-2 md:pt-14 ${project.dark ? 'text-white' : ''}`}
               style={{ backgroundColor: project.color }}
             >
@@ -105,24 +108,26 @@ const ProjectPage = () => {
                 <img
                   src={project.phone}
                   alt={`${project.title} on a phone`}
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                   className="w-full rounded-[2rem] border-[7px] border-[#131a28]"
                 />
               </div>
-            </section>
+            </Reveal>
           )}
 
           {project.note && <p className="mt-8 text-base text-soft">{project.note}</p>}
 
-          <Link to={`/projects/${next.slug}`} className="group mt-20 grid items-center gap-6 border-t border-line pt-10 md:mt-28 md:grid-cols-2 md:gap-14">
-            <div>
-              <p className="text-soft">Next project</p>
-              <p className="mt-1 text-3xl font-semibold tracking-tight decoration-2 underline-offset-4 group-hover:underline sm:text-4xl">
-                {next.title}
-              </p>
-            </div>
-            <Thumbnail project={next} className="h-[230px] sm:h-[320px]" />
-          </Link>
+          <Reveal className="mt-20 md:mt-28">
+            <Link to={`/projects/${next.slug}`} className="group grid items-center gap-6 border-t border-line pt-10 md:grid-cols-2 md:gap-14">
+              <div>
+                <p className="text-soft">Next project</p>
+                <p className="mt-1 text-3xl font-semibold tracking-tight decoration-2 underline-offset-4 group-hover:underline sm:text-4xl">
+                  {next.title}
+                </p>
+              </div>
+              <Thumbnail project={next} className="h-[230px] sm:h-[320px]" />
+            </Link>
+          </Reveal>
         </div>
       </article>
       <Contact />
